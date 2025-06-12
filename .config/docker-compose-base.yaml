@@ -1,0 +1,25 @@
+services:
+  grafana:
+    user: root
+    container_name: 'fl-caanvas-panel'
+
+    build:
+      context: .
+      args:
+        grafana_image: ${GRAFANA_IMAGE:-grafana-enterprise}
+        grafana_version: ${GRAFANA_VERSION:-11.5.3}
+        development: ${DEVELOPMENT:-false}
+        anonymous_auth_enabled: ${ANONYMOUS_AUTH_ENABLED:-true}
+    ports:
+      - 3300:3000/tcp
+    volumes:
+      - ../dist:/var/lib/grafana/plugins/fl-caanvas-panel
+      - ../provisioning:/etc/grafana/provisioning
+      - ..:/root/fl-caanvas-panel
+
+    environment:
+      NODE_ENV: development
+      GF_LOG_FILTERS: plugin.fl-caanvas-panel:debug
+      GF_LOG_LEVEL: debug
+      GF_DATAPROXY_LOGGING: 1
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: fl-caanvas-panel
