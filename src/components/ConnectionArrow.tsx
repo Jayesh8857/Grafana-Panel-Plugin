@@ -1,7 +1,7 @@
 // src/components/ConnectionAnimatorEditor.tsx
 import React from 'react';
 import { StandardEditorProps } from '@grafana/data';
-import { Button, Field, Switch } from '@grafana/ui';
+import { Field, Switch } from '@grafana/ui';
 import { Connection, SimpleOptions } from '../types'; // Import Connection and SimpleOptions
 
 // Define editor settings if needed (not strictly necessary for this example)

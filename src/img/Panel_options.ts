@@ -1,5 +1,5 @@
-// src/panel_options.ts
-import { PanelOptionsEditorBuilder } from '@grafana/data'; // Still using PanelOptionsEditorBuilder
+// src/img/panel_options.ts
+import { PanelOptionsEditorBuilder } from '@grafana/data';
 import { SimpleOptions } from '../types';
 import {
   PIPE_COLOR_GRADIENT_KEY,
@@ -7,10 +7,12 @@ import {
   PIPE_COLOR_GREEN_GRADIENT_KEY,
   PIPE_COLOR_RED_GRADIENT_KEY,
   SOLID_BLACK_COLOR,
+  PIPE_COLOR_GREY_GRADIENT_KEY,
 } from '../components/SimplePanel';
 
 import { SimpleEditor } from '../components/SimpleEditor';
 import { ConnectionAnimatorEditor } from '../components/ConnectionArrow';
+import { Slider } from '@grafana/ui'; // Still needed for custom editors if you were using it elsewhere
 
 export const getPanelOptionsBuilder = (builder: PanelOptionsEditorBuilder<SimpleOptions>) => {
   builder
@@ -29,11 +31,9 @@ export const getPanelOptionsBuilder = (builder: PanelOptionsEditorBuilder<Simple
       editor: ConnectionAnimatorEditor,
       category: ['Pipes'],
     })
-    // --- Adapted Pipe Drawing Color Option ---
-    // Removed addOptionsGroup as it's not available
-    .addSelect({ // Using addSelect as a fallback for addRadioGroup
+    .addSelect({
       path: 'defaultPipeColor',
-      name: 'Pipe Drawing Color', // This becomes the main label
+      name: 'Pipe Drawing Color',
       description: 'Select the default color for newly drawn pipes.',
       settings: {
         options: [
@@ -57,11 +57,28 @@ export const getPanelOptionsBuilder = (builder: PanelOptionsEditorBuilder<Simple
             value: SOLID_BLACK_COLOR,
             label: 'Black (Solid)',
           },
+          {
+            value: PIPE_COLOR_GREY_GRADIENT_KEY,
+            label: 'Grey Gradient',
+          },
         ],
       },
       defaultValue: PIPE_COLOR_GRADIENT_KEY,
-      category: ['Pipes'], // Assign it to a category, like 'Pipes' or a new one
-    });
+      category: ['Pipes'],
+    })
+    // CORRECTED: Add the Pipe Thickness Slider Input
+    // .addSliderInput({
+    //   path: 'pipeThickness', // This links to SimpleOptions.pipeThickness
+    //   name: 'Pipe Thickness',
+    //   defaultValue: 13, // Default thickness
+    //   category: ['Pipes'], // Group it under the 'Pipes' category
+    //   description: 'Adjust the visual thickness of the connection pipes.',
+    //   settings: { // <--- THESE PROPERTIES MUST BE INSIDE 'settings'
+    //     min: 1,           // Minimum allowed thickness
+    //     max: 50,          // Maximum allowed thickness
+    //     step: 1,          // Step increment for the slider
+    //   }
+    // });
 
   return builder;
 };
